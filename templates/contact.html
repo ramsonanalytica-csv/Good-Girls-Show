@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+        {% load static %}
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+</head>
+<body>
+        <div class="banner">
+        <p id="banner">&#10003; Personalized consultations</p>
+        <p id="banner">&#10003; Online and Physical Shop</p>
+        <p id="banner">&#10003; Empowering Women</p>
+
+    </div>
+    <header class="Header">
+
+        <div class="logo">Good Girls Show</div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="about">About</a></li>
+                <li><a href="services">Services</a></li>
+                <li><a href="coins">Buy Coins</a></li>
+                <li><a href="contact">Contact</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="logout">Logout</a></li>
+                {% else %}
+                <li><a href="register">Sign Up/Log In</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+    <h1 class="Heading">Contact Us</h1>
+
+</body>
+</html>

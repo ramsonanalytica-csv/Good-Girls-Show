@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'register.css' %}">
+</head>
+<body>
+
+
+    <div class="center-container">
+        <div class="welcome">
+            <div class="logo">Good Girls Show</div>
+            <div class="text-container"><p class="text-1">Welcome to Good Girls Show</p> <p class="text-2">Make video calls with any girl of your choice that is available</p></div>
+        </div>
+
+        <div class="signup-box">
+            <h1>Sign up below</h1>
+            {% for message in messages %}
+            <h5 style="color: red;">{{message}}</h5> 
+            {% endfor %}
+            <form action="register" method="POST">
+                {% csrf_token %}
+
+                <p>
+                    Username: 
+                </p>
+                <input type="text" name="username">
+                <p>
+                    Email: 
+                </p>
+                <input type="email" name="email">
+                <p>
+                    Password: 
+                </p>
+                <input type="password" name="password">
+
+                <button type="submit">Create account</button>
+
+            </form>
+
+            <p>Already have an account? <a href="login">Login</a></p>
+           
+
+        </div>
+        
+    </div>
+</body>
+</html>

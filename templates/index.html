@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Girls Show</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'index.css' %}">
+</head>
+<body>
+    <div class="banner">
+        <p id="banner">&#10003; Personalized consultations</p>
+        <p id="banner">&#10003; Online and Physical Shop</p>
+        <p id="banner">&#10003; Empowering Women</p>
+
+    </div>
+    <header class="Header">
+
+        <div class="logo">Good Girls Show</div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="about">About</a></li>
+                <li><a href="services">Services</a></li>
+                <li><a href="coins">Buy Coins</a></li>
+                <li><a href="contact">Contact</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="logout">Logout</a></li>
+                {% else %}
+                <li><a href="register">Sign Up/Log In</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    
+    <div class="Heading">
+        {% if user.is_authenticated %}
+        <h1>Welcome back, {{user.username}}. <br><br></h1>
+        <p style="margin-top: -50px;">Get Started by exploring available girls to talk to!</p>
+
+        {% else %}
+        <h1>Welcome to Good Girls Show</h1>
+        {% endif %}
+    </div>
+    <div class="BestSellers">
+        <h2 id="Heading">Best Sellers</h2>
+
+        <div class="products" >
+            {% for product in Products %} 
+            <div class="product-card">
+                <div class="image-container">
+                    {% if product.image %}
+                    <div class="image-slide-container">
+                        <img src="{{ product.image.url}}" alt="{{ product.name }}" style="max-width: 300px;" id="image-slide">
+                        <img src="{{ product.image2.url}}" alt="{{ product.name }}" style="max-width: 300px;" id="image-slide">
+                        <img src="{{ product.image3.url}}" alt="{{ product.name }}" style="max-width: 300px;" id="image-slide">
+                    </div>
+                    {% endif %}
+                    <div class="sale-tag">
+                        Sale
+                    </div>
+                </div>
+                
+                <div class="content">
+                    <a href="#" class="product-link">Video Call with {{product.name}}</a>
+                    <p class="product-desc">
+                        <span class="old-price">{{product.price1}} 🪙</span> 
+                        <span class="new-price">{{product.price2}} 🪙</span>
+                    </p>
+        
+                    <div class="button-group">
+                        <button class="btn" disabled>Unavailable</button>
+                        <button class="icon-btn">❤</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+    
+    <div class="BestSellers">
+        <h2 id="Heading">Categories</h2>
+        
+        <div class="categoriesimage-container">
+            {% for product_cat in Products_cat %}
+                <div class="categoriesimage">
+                    
+                        {% if product_cat.image_cat %}
+                            <img src="{{ product_cat.image_cat.url }}" alt="Image">
+                            <div>
+                                <h1 class="categoriestext"> {{product_cat.name_cat | safe}} </h1>
+                            </div>
+                        {% endif %}
+
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+    
+
+    <div class="Reviews">
+        <h2 id="Heading">Reviews</h2>
+        <div class="sliders">
+            <div class="slide">
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Perferendis similique quam expedita nihil quaerat a perspiciatis rem non totam, aliquid sequi atque optio amet blanditiis nulla suscipit beatae fugiat autem.</p>
+                <span>- Micky Frosh</span>
+            </div>
+            <div class="slide">
+                <p>To create a testimonial slideshow for a website using HTML, you'll need three main components: HTML for the structure, CSS for styling and layout, and JavaScript to handle the slideshow functionality.</p>
+                <span>- Frosh Coded</span>
+            </div>
+            <div class="slide">
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore porro perspiciatis suscipit impedit aspernatur distinctio quaerat, earum nesciunt fugiat illo. </p>
+                <span>- Albert Einstein</span>
+            </div>
+            <div class="slide">
+                <p>The HTML sets up the basic layout, including containers for the individual slides and navigation buttons. </p>
+                <span>- Star Boy</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="ThisWeekTop">
+        <h2 id="Heading">This week top sellings</h2>
+        <div class="categoriesimage-container">
+        {% for product in Products %}
+        <div class="categoriesimage">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <div>
+                <h1 class="categoriestext"> {{ product.name }} </h1>
+            </div>
+        </div>
+        {% endfor %}
+        </div>
+    </div>
+
+    <div class="Reviews">
+        <h2 id="Heading">About Us</h2>
+        <p id="paragraph">Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero, provident ipsum, ad aperiam repellendus natus itaque laudantium sunt accusamus ab eaque nesciunt, vitae neque mollitia iure qui dolore ullam officia!</p>
+    </div>
+    <footer>
+        <p>© 2025 Good girls show</p>
+    </footer>
+
+    
+
+</body>
+</html>
+
+<!-- https://primary.jwwb.nl/public/u/o/e/temp-lukjflwnumypvvrocxez/img_1260-high.jpg?enable-io=true&fit=bounds&width=540&height=540&quality=40/ -->
